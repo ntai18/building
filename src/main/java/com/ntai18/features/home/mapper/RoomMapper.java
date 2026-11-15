@@ -1,6 +1,7 @@
 package com.ntai18.features.home.mapper;
 
 import com.ntai18.features.home.domain.Room;
+import com.ntai18.features.home.domain.RoomAsset;
 
 /**
  * @author NguyenTai
@@ -10,4 +11,8 @@ public interface RoomMapper {
     Room getRoom(Long roomId);
     void updateRoom(Room room, Long roomId);
 
+    void createRoomAsset(RoomAsset roomAsset);
+
+    RoomAsset getRoomAssetByRoomIdAndRoomAssetId(Long roomId, Long roomAssetId);
+    void updateRoomAsset(Long roomAssetId, RoomAsset roomAsset);// khi viết query nhớ viết thêm trường update_up
 }

@@ -1,5 +1,6 @@
 package com.ntai18.features.home.service;
 
+import com.ntai18.features.home.domain.dto.RoomAssetRequest;
 import com.ntai18.features.home.domain.dto.RoomResponse;
 import com.ntai18.features.home.domain.dto.UpdateRoomRequest;
 
@@ -9,4 +10,8 @@ import com.ntai18.features.home.domain.dto.UpdateRoomRequest;
  */
 public interface RoomService {
     RoomResponse updateRoom(Long roomId, UpdateRoomRequest updateRoomRequest);
+
+    void createRoomAsset(Long roomId, RoomAssetRequest roomAssetRequest);
+
+    void updateRoomAsset(Long roomId, Long roomAsset, RoomAssetRequest roomAssetRequest);
 }
