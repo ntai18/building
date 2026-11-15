@@ -1,0 +1,31 @@
+package com.ntai18.features.home.service.impl;
+
+import com.ntai18.features.home.converter.RoomConverter;
+import com.ntai18.features.home.domain.Room;
+import com.ntai18.features.home.domain.dto.RoomResponse;
+import com.ntai18.features.home.domain.dto.UpdateRoomRequest;
+import com.ntai18.features.home.mapper.RoomMapper;
+import com.ntai18.features.home.service.RoomService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+/**
+ * @author NguyenTai
+ * @date 15-11-2026 03:47
+ */
+@Service
+@RequiredArgsConstructor
+public class RoomServiceImpl implements RoomService {
+    private final RoomMapper roomMapper;
+    private final RoomConverter roomConverter;
+
+
+
+    @Override
+    public RoomResponse updateRoom(Long roomId, UpdateRoomRequest updateRoomRequest) {
+        Room room = roomMapper.getRoom(roomId);
+        roomConverter.updateToRoom(updateRoomRequest, room);
+        roomMapper.updateRoom(room, roomId);
+        return roomConverter.roomToResponse(room);
+    }
+}

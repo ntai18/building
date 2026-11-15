@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ntai18.features.authentication.mapper.AccountMapper">
+
+    <insert id="insertAccount">
+        INSERT INTO Account(username, password, phone, email)
+        VALUES (#{username}, #{password}, #{phone}, #{email} )
+    </insert>
+
+    <select id="findAccountByUsername" resultType="com.ntai18.features.authentication.domain.Account">
+        SELECT * FROM Account
+        WHERE username = #{username}
+    </select>
+
+    <update id="updateLastLogin">
+        UPDATE account
+        SET last_login_at = CURRENT_TIMESTAMP
+        WHERE id = #{accountId}
+    </update>
+
+    <select id="validationAccount" resultType="com.ntai18.features.authentication.domain.Account">
+        SELECT * FROM Account
+        Where email = #{email}
+           OR phone = #{phone}
+           OR username = #{username}
+    </select>
+
+    <update id="softDeleteAccount">
+        UPDATE Account
+        SET status = 'DELETE'
+        WHERE id = #{accountId}
+    </update>
+
+    <update id="softBanedAccount">
+        UPDATE Account
+        SET status = 'BANED'
+        WHERE id = #{accountId}
+    </update>
+
+    <update id="unBanedAccount">
+        UPDATE Account
+        SET status = 'ACTIVE'
+        WHERE id = #{accountId}
+    </update>
+
+    <select id="existsById" resultType="boolean">
+        SELECT EXISTS(
+            SELECT 1 FROM Account
+                     WHERE id = #{accountId}
+        )
+    </select>
+
+</mapper>

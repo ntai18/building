@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  url: http://localhost:3000
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/building
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  ai:
+    openai:
+      api-key: "${GEMINI_KEY}"
+      base-url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+      chat:
+        options:
+          model: "gemini-3.5-flash"
+
+  jackson:
+    date-format: HH:mm:ss dd/MM/yyyy
+    time-zone: Asia/Ho_Chi_Minh           
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.ntai18
+  configuration:
+    default-enum-type-handler: org.apache.ibatis.type.EnumTypeHandler
+    map-underscore-to-camel-case: true
+
+jwt:
+  secretKey: oZxx2f7vpDpoBHWQGTYwFPqKtdSAxkn7OiAH6agent19H7dUq6Ne4mTuKGDre2Zg
+
+api:
+  prefix: /api
+  version: /v1
+
+logging:
+  level:
+    org:
+      springframework:
+        security: trace
+
+
+
+
+
