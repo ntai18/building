@@ -17,4 +17,6 @@ public interface RoomMapper {
 
     RoomAsset getRoomAssetByRoomIdAndRoomAssetId(Long roomId, Long roomAssetId);
     void updateRoomAsset(Long roomAssetId, RoomAsset roomAsset);// khi viết query nhớ viết thêm trường update_up
+
+    boolean isRoomAvailable(Long roomId, Long buildingId);//UPDATE room SET status = 'RESERVED',updated_at = NOW() WHERE id = #{roomId} AND building_id = #{buildingId} AND status = 'AVAILABLE'
 }

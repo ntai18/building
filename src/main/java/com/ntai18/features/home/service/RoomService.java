@@ -14,4 +14,6 @@ public interface RoomService {
     void createRoomAsset(Long roomId, RoomAssetRequest roomAssetRequest);
 
     void updateRoomAsset(Long roomId, Long roomAsset, RoomAssetRequest roomAssetRequest);
+
+    Boolean confirmRoomAvalibale(Long roomId, Long buildingId);
 }

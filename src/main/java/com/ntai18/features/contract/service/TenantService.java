@@ -11,4 +11,6 @@ import com.ntai18.features.contract.domain.dto.UpdateTempResidenceRequest;
 public interface TenantService {
     void createTenant(Long accountId, CreateTenantRequest req);
     TenantResponse updateTempResidenceTenant(Long tenantId, UpdateTempResidenceRequest req);
+
+    boolean checkTenantById(Long tenantId);
 }

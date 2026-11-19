@@ -28,6 +28,14 @@ public class TenantServiceImpl implements TenantService {
 
     @Override
     public TenantResponse updateTempResidenceTenant(Long tenantId, UpdateTempResidenceRequest req) {
-        return null;
+        Tenant tenant = tenantMapper.getTenantById(tenantId);
+        tenantConverter.updateTempResidenceTenant(req, tenant);
+        tenantMapper.updateTempResidenceTenant(tenantId, tenant);
+        return tenantConverter.tenantToResponse(tenant);
+    }
+
+    @Override
+    public boolean checkTenantById(Long tenantId) {
+        return tenantMapper.getTenantById(tenantId) != null;
     }
 }

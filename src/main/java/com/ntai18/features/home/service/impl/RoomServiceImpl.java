@@ -41,4 +41,9 @@ public class RoomServiceImpl implements RoomService {
         roomConverter.updateRoomAsset(roomAssetRequest, asset);
         roomMapper.updateRoomAsset(roomAssetId, asset);
     }
+
+    @Override
+    public Boolean confirmRoomAvalibale(Long roomId, Long buildingId) {
+        return roomMapper.isRoomAvailable(roomId, buildingId);
+    }
 }

@@ -37,7 +37,7 @@ public class TenantController {
 
     @PatchMapping("/{tenantId}/temp-residence ")
     public ResponseEntity<ApiResponse<TenantResponse>> updateTempResidenceTenant(@PathVariable(name = "tenantId") Long tenantId , @RequestBody UpdateTempResidenceRequest req){
-        return ResponseEntity.ok().body(ApiResponse.success("creat tenant success"));
+        return ResponseEntity.ok().body(ApiResponse.successMessData("creat tenant success", tenantService.updateTempResidenceTenant(tenantId, req)));
     }
 
 
