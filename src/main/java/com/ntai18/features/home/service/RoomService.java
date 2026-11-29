@@ -1,5 +1,7 @@
 package com.ntai18.features.home.service;
 
+import com.ntai18.common.type.RoomStatus;
+import com.ntai18.features.home.domain.Room;
 import com.ntai18.features.home.domain.dto.RoomAssetRequest;
 import com.ntai18.features.home.domain.dto.RoomResponse;
 import com.ntai18.features.home.domain.dto.UpdateRoomRequest;
@@ -16,4 +18,17 @@ public interface RoomService {
     void updateRoomAsset(Long roomId, Long roomAsset, RoomAssetRequest roomAssetRequest);
 
     Boolean confirmRoomAvalibale(Long roomId, Long buildingId);
+
+    Boolean cancelReserved(Long roomId, Long buildingId);
+
+
+    void updateStatusRoom(Long roomId, RoomStatus status);
+
+    Room getRoomById(Long roomId, Long buildingId);
+
+    Room getRoomByIdAndBuildingIdSetStatusRoom(Long roomId, Long buildingId, RoomStatus status);
+
+    Room getRoomByIdAngBuildingIdAndStatusSetStatus(Long roomId, Long buildingId, RoomStatus status);
+
+
 }

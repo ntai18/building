@@ -1,5 +1,6 @@
 package com.ntai18.features.home.service.impl;
 
+import com.ntai18.common.type.RoomStatus;
 import com.ntai18.features.home.converter.BuildingConverter;
 import com.ntai18.features.home.domain.Building;
 import com.ntai18.features.home.domain.Room;
@@ -41,6 +42,8 @@ public class BuildingServiceImpl implements BuildingService {
         Room room = buildingConverter.createToRoom(createRoomRequest, buildingId);
         buildingMapper.insertRoom(room);
     }
+
+
 
 
 }

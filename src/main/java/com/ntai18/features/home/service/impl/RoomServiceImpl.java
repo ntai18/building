@@ -1,5 +1,6 @@
 package com.ntai18.features.home.service.impl;
 
+import com.ntai18.common.type.RoomStatus;
 import com.ntai18.features.home.converter.RoomConverter;
 import com.ntai18.features.home.domain.Room;
 import com.ntai18.features.home.domain.RoomAsset;
@@ -44,6 +45,33 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     public Boolean confirmRoomAvalibale(Long roomId, Long buildingId) {
-        return roomMapper.isRoomAvailable(roomId, buildingId);
+        return roomMapper.isRoomAvailable(roomId, buildingId, RoomStatus.RESERVED);
     }
+
+    @Override
+    public Boolean cancelReserved(Long roomId, Long buildingId) {
+        return roomMapper.cancelReserved(roomId, buildingId, RoomStatus.AVAILABLE);
+    }
+
+    @Override
+    public void updateStatusRoom(Long roomId, RoomStatus status) {
+        roomMapper.updateStatusRoom(roomId, status);
+    }
+
+    @Override
+    public Room getRoomById(Long roomId, Long buildingId) {
+        return roomMapper.getRoomByIdAndBuildingId(roomId, buildingId);
+    }
+
+    @Override
+    public Room getRoomByIdAndBuildingIdSetStatusRoom(Long roomId, Long buildingId, RoomStatus status) {
+        return roomMapper.getRoomByIdAndBuildingIdSetStatusRoom(roomId, buildingId, status);
+    }
+
+    @Override
+    public Room getRoomByIdAngBuildingIdAndStatusSetStatus(Long roomId, Long buildingId, RoomStatus status) {
+        return roomMapper.getRoomByIdAngBuildingIdAndStatusSetStatus(roomId, buildingId, status);
+    }
+
+
 }

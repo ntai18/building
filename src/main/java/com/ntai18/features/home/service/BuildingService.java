@@ -1,5 +1,6 @@
 package com.ntai18.features.home.service;
 
+import com.ntai18.common.type.RoomStatus;
 import com.ntai18.features.home.domain.dto.*;
 
 /**
@@ -13,6 +14,5 @@ public interface BuildingService {
     BuildingResponse getBuilding(Long buildingId);
 
     void createRoom(Long buildingId, CreateRoomRequest createRoomRequest);
-
 
 }

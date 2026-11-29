@@ -1,7 +1,6 @@
 package com.ntai18.features.contract.service;
 
-import com.ntai18.features.contract.domain.dto.ContractSummaryResponse;
-import com.ntai18.features.contract.domain.dto.ReserveContractRequest;
+import com.ntai18.features.contract.domain.dto.*;
 
 /**
  * @author NguyenTai
@@ -9,4 +8,10 @@ import com.ntai18.features.contract.domain.dto.ReserveContractRequest;
  */
 public interface ContractService {
     ContractSummaryResponse contractReserve(ReserveContractRequest reserveContractRequest);
+
+    ContractSummaryResponse contractCancelReserve(Long contractId, CancelReservationRequest req);
+
+    ContractSummaryResponse activeContract(Long contractId, ActivateContractRequest req);
+
+    ContractSummaryResponse createActiveContract(CreateActiveContractRequest req);
 }
