@@ -64,6 +64,11 @@ public class RoomServiceImpl implements RoomService {
     }
 
     @Override
+    public Room getRoom(Long roomId) {
+        return roomMapper.getRoom(roomId);
+    }
+
+    @Override
     public Room getRoomByIdAndBuildingIdSetStatusRoom(Long roomId, Long buildingId, RoomStatus status) {
         return roomMapper.getRoomByIdAndBuildingIdSetStatusRoom(roomId, buildingId, status);
     }

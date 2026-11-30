@@ -40,5 +40,16 @@ public class ContractController {
     public ResponseEntity<ApiResponse<ContractSummaryResponse>> createActiveContract (@RequestBody CreateActiveContractRequest req){
         return ResponseEntity.ok().body(ApiResponse.successMessData("success", contractService.createActiveContract(req)));
     }
+    // work 4.3.7
+    @PostMapping("/{contractId}/member")
+    public ResponseEntity<ApiResponse<ContractMemberResponse>> addMember (@PathVariable Long contractId, @RequestBody AddContractMemberRequest req){
+        return ResponseEntity.ok().body(ApiResponse.successMessData("success", contractService.addMember(contractId, req)));
+    }
+
+    @PatchMapping("/{contractId}/member/{memberId}/leave")
+    public ResponseEntity<ApiResponse> leaveMember (@PathVariable Long contractId, @PathVariable Long memberId, @RequestBody LeaveContractMemberRequest req){
+        contractService.leaveMember(contractId, memberId, req);
+        return ResponseEntity.ok().body(ApiResponse.success("leave member !!!"));
+    }
 
 }

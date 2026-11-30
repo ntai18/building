@@ -6,6 +6,7 @@ import com.ntai18.common.type.ContractStatus;
 import com.ntai18.common.type.RoomStatus;
 import com.ntai18.features.contract.converter.ContractConverter;
 import com.ntai18.features.contract.domain.Contract;
+import com.ntai18.features.contract.domain.ContractMember;
 import com.ntai18.features.contract.domain.dto.*;
 import com.ntai18.features.contract.mapper.ContractMapper;
 import com.ntai18.features.contract.service.ContractService;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
@@ -71,6 +73,13 @@ public class ContractServiceImpl implements ContractService {
         contract.setWaterIndex(room.getCurrentWater());
         contract.setElectricIndex(room.getCurrentElectric());
         contractMapper.updateContractById(contract);
+        ContractMember contractMember = ContractMember.builder()
+                .contractId(contract.getId())
+                .isRepresentative(Boolean.TRUE)
+                .tenantId(contract.getTenantId())
+                .joinDate(LocalDate.now(ZoneId.of("Asia/Ho_Chi_Minh")))
+                .build();
+        contractMapper.insertContractMember(contractMember);
         return contractConverter.contractToResponse(contract);
     }
 
@@ -85,7 +94,35 @@ public class ContractServiceImpl implements ContractService {
         contract.setElectricIndex(room.getCurrentElectric());
         contract.setWaterIndex(room.getCurrentWater());
         contractMapper.insertContract(contract);
+        ContractMember contractMember = ContractMember.builder()
+                .contractId(contract.getId())
+                .isRepresentative(Boolean.TRUE)
+                .tenantId(req.tenantId())
+                .joinDate(LocalDate.now(ZoneId.of("Asia/Ho_Chi_Minh")))
+                .build();
+        contractMapper.insertContractMember(contractMember);
         return contractConverter.contractToResponse(contract);
+    }
+
+    @Transactional
+    @Override
+    public ContractMemberResponse addMember(Long contractId, AddContractMemberRequest req) {
+        if (contractMapper.existsByContractAndTenant(req.tenantId(), contractId, Boolean.TRUE))
+            throw new ApartmentManagementException(ErrorCode.AUTH_01);
+        Contract contract = contractMapper.getContractByIdAndStatus(contractId, ACTIVE);
+        Room room = roomService.getRoom(contract.getRoomId());
+        if(contractMapper.sumMemberIsContract(contractId) > room.getMaxOccupants())
+            throw new ApartmentManagementException(ErrorCode.AUTH_01);
+        ContractMember contractMember = contractConverter.reqToContractMember(req);
+        contractMember.setContractId(contractId);
+        contractMapper.insertContractMember(contractMember);
+        return contractConverter.reqToResponse(contractMember);
+    }
+
+    @Transactional
+    @Override
+    public void leaveMember(Long contractId, Long memberId, LeaveContractMemberRequest req) {
+        contractMapper.leaveContractMember(contractId, memberId, req.leaveDate());// k cho chủ contract rời bằng method này
     }
 
     private String generateCode(String typeCode) {

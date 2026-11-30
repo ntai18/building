@@ -1,12 +1,9 @@
 package com.ntai18.features.contract.converter;
 
 import com.ntai18.features.contract.domain.Contract;
-import com.ntai18.features.contract.domain.dto.ActivateContractRequest;
-import com.ntai18.features.contract.domain.dto.ContractSummaryResponse;
-import com.ntai18.features.contract.domain.dto.CreateActiveContractRequest;
-import com.ntai18.features.contract.domain.dto.ReserveContractRequest;
+import com.ntai18.features.contract.domain.ContractMember;
+import com.ntai18.features.contract.domain.dto.*;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
@@ -23,5 +20,9 @@ public interface ContractConverter {
     void activeToContract(ActivateContractRequest req, @MappingTarget Contract contract);
 
     Contract createActiveContract(CreateActiveContractRequest req);
+
+    ContractMember reqToContractMember(AddContractMemberRequest req);
+
+    ContractMemberResponse reqToResponse(ContractMember contractMember);
 
 }

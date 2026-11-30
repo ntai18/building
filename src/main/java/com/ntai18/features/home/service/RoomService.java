@@ -25,6 +25,7 @@ public interface RoomService {
     void updateStatusRoom(Long roomId, RoomStatus status);
 
     Room getRoomById(Long roomId, Long buildingId);
+    Room getRoom(Long roomId);
 
     Room getRoomByIdAndBuildingIdSetStatusRoom(Long roomId, Long buildingId, RoomStatus status);
 

@@ -14,4 +14,8 @@ public interface ContractService {
     ContractSummaryResponse activeContract(Long contractId, ActivateContractRequest req);
 
     ContractSummaryResponse createActiveContract(CreateActiveContractRequest req);
+
+    ContractMemberResponse addMember (Long contractId, AddContractMemberRequest req);
+
+    void leaveMember (Long contractId, Long memberId, LeaveContractMemberRequest req);
 }
