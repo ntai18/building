@@ -1,6 +1,6 @@
 package com.ntai18.common.type;
 
-public enum ActiveStatus {
+public enum VehicleStatus {
     ACTIVE,
     INACTIVE
 }

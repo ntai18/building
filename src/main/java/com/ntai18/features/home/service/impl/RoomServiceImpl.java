@@ -12,6 +12,9 @@ import com.ntai18.features.home.service.RoomService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Set;
+
 /**
  * @author NguyenTai
  * @date 15-11-2026 03:47
@@ -76,6 +79,11 @@ public class RoomServiceImpl implements RoomService {
     @Override
     public Room getRoomByIdAngBuildingIdAndStatusSetStatus(Long roomId, Long buildingId, RoomStatus status) {
         return roomMapper.getRoomByIdAngBuildingIdAndStatusSetStatus(roomId, buildingId, status);
+    }
+
+    @Override
+    public List<RoomAsset> getListRoomAssetByIdAndRoomId(Long roomId, Set<Long> roomAssetId) {
+        return roomMapper.getListRoomAssetByIdAndRoomId(roomId, roomAssetId);
     }
 
 

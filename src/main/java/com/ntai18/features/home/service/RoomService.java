@@ -2,9 +2,13 @@ package com.ntai18.features.home.service;
 
 import com.ntai18.common.type.RoomStatus;
 import com.ntai18.features.home.domain.Room;
+import com.ntai18.features.home.domain.RoomAsset;
 import com.ntai18.features.home.domain.dto.RoomAssetRequest;
 import com.ntai18.features.home.domain.dto.RoomResponse;
 import com.ntai18.features.home.domain.dto.UpdateRoomRequest;
+
+import java.util.List;
+import java.util.Set;
 
 /**
  * @author NguyenTai
@@ -30,6 +34,8 @@ public interface RoomService {
     Room getRoomByIdAndBuildingIdSetStatusRoom(Long roomId, Long buildingId, RoomStatus status);
 
     Room getRoomByIdAngBuildingIdAndStatusSetStatus(Long roomId, Long buildingId, RoomStatus status);
+
+    List<RoomAsset> getListRoomAssetByIdAndRoomId(Long roomId, Set<Long> roomAssetId);
 
 
 }

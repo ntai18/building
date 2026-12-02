@@ -4,6 +4,10 @@ import com.ntai18.common.type.RoomStatus;
 import com.ntai18.features.home.domain.Room;
 import com.ntai18.features.home.domain.RoomAsset;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+import java.util.Set;
 
 /**
  * @author NguyenTai
@@ -30,4 +34,7 @@ public interface RoomMapper {
     Room getRoomByIdAndBuildingIdSetStatusRoom(Long roomId, Long buildingId, RoomStatus status);// vừa get vừa set stautus
 
     Room getRoomByIdAngBuildingIdAndStatusSetStatus(Long roomId, Long buildingId, RoomStatus status);// vừa where status = avaiable set statusRoom = 'OCCUPIED'
+
+    List<RoomAsset> getListRoomAssetByIdAndRoomId(@Param("roomId") Long roomId, @Param("roomAssetId") Set<Long> roomAssetId);
+    //query bằng roomId và list id của room asset
 }

@@ -1,11 +1,15 @@
 package com.ntai18.features.contract.converter;
 
 import com.ntai18.features.contract.domain.Contract;
+import com.ntai18.features.contract.domain.ContractHandoverAsset;
 import com.ntai18.features.contract.domain.ContractMember;
+import com.ntai18.features.contract.domain.ContractVehicle;
 import com.ntai18.features.contract.domain.dto.*;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
+
+import java.util.List;
 
 /**
  * @author NguyenTai
@@ -24,5 +28,11 @@ public interface ContractConverter {
     ContractMember reqToContractMember(AddContractMemberRequest req);
 
     ContractMemberResponse reqToResponse(ContractMember contractMember);
+
+    List<HandoverAssetResponse> toResponseListContractHandoverAsset(List<ContractHandoverAsset> list);
+
+    ContractVehicle reqToVehicle(RegisterVehicleRequest req);
+
+    ContractVehicleResponse vehicleToResponse(ContractVehicle contractVehicle);
 
 }

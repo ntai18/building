@@ -2,6 +2,8 @@ package com.ntai18.features.contract.service;
 
 import com.ntai18.features.contract.domain.dto.*;
 
+import java.util.List;
+
 /**
  * @author NguyenTai
  * @date 19-11-2026 09:00
@@ -18,4 +20,8 @@ public interface ContractService {
     ContractMemberResponse addMember (Long contractId, AddContractMemberRequest req);
 
     void leaveMember (Long contractId, Long memberId, LeaveContractMemberRequest req);
+
+    List<HandoverAssetResponse> saveHandoverAsset (Long contractId, SaveHandoverAssetsRequest req);
+
+    ContractVehicleResponse vehicle (Long contractId, RegisterVehicleRequest req);
 }
