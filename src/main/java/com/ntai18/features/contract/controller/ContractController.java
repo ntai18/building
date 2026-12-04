@@ -63,10 +63,10 @@ public class ContractController {
         return ResponseEntity.ok().body(ApiResponse.successMessData("sucess !!!", contractService.vehicle(contractId, req )));
     }
 
-    //work 4.3.9(1/2)
     @DeleteMapping("/{contractId}/vehicle/{vehicleId}")
-    public ResponseEntity<ApiResponse<ContractVehicleResponse>> deleteSoftVehicle (@PathVariable Long contractId, @PathVariable Long vehicleId, @RequestBody RegisterVehicleRequest req){
-        return ResponseEntity.ok().body(ApiResponse.successMessData("sucess !!!", contractService.vehicle(contractId, req )));
+    public ResponseEntity<ApiResponse> deleteSoftVehicle (@PathVariable Long contractId, @PathVariable Long vehicleId){
+        contractService.deleteSoftVehicle(contractId, vehicleId);
+        return ResponseEntity.ok().body(ApiResponse.success(" delete sucess !!!"));
     }
 
 }

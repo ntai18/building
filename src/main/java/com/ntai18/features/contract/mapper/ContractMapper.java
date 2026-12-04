@@ -1,6 +1,7 @@
 package com.ntai18.features.contract.mapper;
 
 import com.ntai18.common.type.ContractStatus;
+import com.ntai18.common.type.VehicleStatus;
 import com.ntai18.features.contract.domain.Contract;
 import com.ntai18.features.contract.domain.ContractHandoverAsset;
 import com.ntai18.features.contract.domain.ContractMember;
@@ -39,5 +40,7 @@ public interface ContractMapper {
     Boolean checkContractMemberByIdAndContractIdAndStatus(Long tenantId, Long ContractId, boolean statusMember);
 
     void insertContractVehicle(ContractVehicle contractVehicle);// luuw thì lấy lên cả id và registeredAt  để lấy thông tin trả về response
+
+    void updateContractVehicle(Long contractId, Long vehicleId, VehicleStatus status);//upodate status, upate cột time
 
 }

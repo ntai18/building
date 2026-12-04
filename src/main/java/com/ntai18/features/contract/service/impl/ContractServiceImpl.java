@@ -4,6 +4,7 @@ import com.ntai18.common.exception.ApartmentManagementException;
 import com.ntai18.common.exception.ErrorCode;
 import com.ntai18.common.type.ContractStatus;
 import com.ntai18.common.type.RoomStatus;
+import com.ntai18.common.type.VehicleStatus;
 import com.ntai18.features.contract.converter.ContractConverter;
 import com.ntai18.features.contract.domain.Contract;
 import com.ntai18.features.contract.domain.ContractHandoverAsset;
@@ -191,6 +192,11 @@ public class ContractServiceImpl implements ContractService {
         //còn 2 trường hợp isFreeParking = false nhma MonthlyFeeOverride == null and != null thì tự lấy giá ở dịch vụ(chưa code dịch vụ nên chưa lấy được)
         contractMapper.insertContractVehicle(contractVehicle);
         return contractConverter.vehicleToResponse(contractVehicle);
+    }
+
+    @Override
+    public void deleteSoftVehicle(Long contractId, Long vehicleId) {
+        contractMapper.updateContractVehicle(contractId, vehicleId, VehicleStatus.INACTIVE);
     }
 
 

@@ -1,6 +1,7 @@
 package com.ntai18.features.contract.service;
 
 import com.ntai18.features.contract.domain.dto.*;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -24,4 +25,6 @@ public interface ContractService {
     List<HandoverAssetResponse> saveHandoverAsset (Long contractId, SaveHandoverAssetsRequest req);
 
     ContractVehicleResponse vehicle (Long contractId, RegisterVehicleRequest req);
+
+    void deleteSoftVehicle (Long contractId, Long vehicleId);
 }
